@@ -22,7 +22,6 @@
  * or visit www.oracle.com if you need additional information or have any
  * questions.
  */
-
 /*
  * Copyright (c) 2012, Stephen Colebourne & Michael Nascimento Santos
  *
@@ -54,7 +53,6 @@
  * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-
 /*
  * Modified by Mouaffak A. Sarhan
  * Removed unused methods.
@@ -71,52 +69,62 @@ class HijrahChronology implements Serializable {
      * Serialization version.
      */
     private static final long serialVersionUID = 3127340209035924785L;
+
     /**
      * Singleton instance of the Islamic Umm Al-Qura calendar of Saudi Arabia.
      * Other Hijrah chronology variants may be available from
      */
     public static final HijrahChronology INSTANCE;
+
     /**
      * Flag to indicate the initialization of configuration data is complete.
      *
      * @see #checkCalendarInit()
      */
     private transient volatile boolean initComplete;
+
     /**
      * Array of epoch days indexed by Hijrah Epoch month.
      * Computed by {@link #loadCalendarData}.
      */
     private transient int[] hijrahEpochMonthStartDays;
+
     /**
      * The minimum epoch day of this Hijrah calendar.
      * Computed by {@link #loadCalendarData}.
      */
     private transient int minEpochDay;
+
     /**
      * The maximum epoch day for which calendar data is available.
      * Computed by {@link #loadCalendarData}.
      */
     private transient int maxEpochDay;
+
     /**
      * The minimum epoch month.
      * Computed by {@link #loadCalendarData}.
      */
     private transient int hijrahStartEpochMonth;
+
     /**
      * The minimum length of a month.
      * Computed by {@link #createEpochMonths}.
      */
     private transient int minMonthLength;
+
     /**
      * The maximum length of a month.
      * Computed by {@link #createEpochMonths}.
      */
     private transient int maxMonthLength;
+
     /**
      * The minimum length of a year in days.
      * Computed by {@link #createEpochMonths}.
      */
     private transient int minYearLength;
+
     /**
      * The maximum length of a year in days.
      * Computed by {@link #createEpochMonths}.
@@ -127,6 +135,7 @@ class HijrahChronology implements Serializable {
      * Prefix of property names for Hijrah calendar variants.
      */
     private static final String PROP_PREFIX = "calendar.hijrah.";
+
     /**
      * Suffix of property names containing the calendar type of a variant.
      */
@@ -175,12 +184,7 @@ class HijrahChronology implements Serializable {
 
     //-----------------------------------------------------------------------
     public boolean isLeapYear(long prolepticYear) {
-        checkCalendarInit();
-        if (prolepticYear < getMinimumYear() || prolepticYear > getMaximumYear()) {
-            return false;
-        }
-        int len = getYearLength((int) prolepticYear);
-        return (len > 354);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,26 +193,18 @@ class HijrahChronology implements Serializable {
      * @param prolepticYear the year to check
      */
     int checkValidYear(long prolepticYear) {
-        if (prolepticYear < getMinimumYear() || prolepticYear > getMaximumYear()) {
-            throw new DateTimeException("Invalid Hijrah year: " + prolepticYear);
-        }
-        return (int) prolepticYear;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void checkValidDayOfYear(int dayOfYear) {
-        if (dayOfYear < 1 || dayOfYear > getMaximumDayOfYear()) {
-            throw new DateTimeException("Invalid Hijrah day of year: " + dayOfYear);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     void checkValidMonth(int month) {
-        if (month < 1 || month > 12) {
-            throw new DateTimeException("Invalid Hijrah month: " + month);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //-----------------------------------------------------------------------
-
     /**
      * Returns an array containing the Hijrah year, month and day
      * computed from the epoch day.
@@ -217,22 +213,7 @@ class HijrahChronology implements Serializable {
      * @return int[0] = YEAR, int[1] = MONTH, int[2] = DATE
      */
     int[] getHijrahDateInfo(int epochDay) {
-        checkCalendarInit();    // ensure that the chronology is initialized
-        if (epochDay < minEpochDay || epochDay >= maxEpochDay) {
-            throw new DateTimeException("Hijrah date out of range");
-        }
-
-        int epochMonth = epochDayToEpochMonth(epochDay);
-        int year = epochMonthToYear(epochMonth);
-        int month = epochMonthToMonth(epochMonth);
-        int day1 = epochMonthToEpochDay(epochMonth);
-        int date = epochDay - day1; // epochDay - dayOfEpoch(year, month);
-
-        int[] dateInfo = new int[3];
-        dateInfo[0] = year;
-        dateInfo[1] = month; // ms: keep 0-based.
-        dateInfo[2] = date + 1; // change to 1-based.
-        return dateInfo;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -244,17 +225,7 @@ class HijrahChronology implements Serializable {
      * @return the epoch day
      */
     long getEpochDay(int prolepticYear, int monthOfYear, int dayOfMonth) {
-        checkCalendarInit();    // ensure that the chronology is initialized
-        checkValidMonth(monthOfYear);
-        int epochMonth = yearToEpochMonth(prolepticYear) + (monthOfYear - 1);
-        if (epochMonth < 0 || epochMonth >= hijrahEpochMonthStartDays.length) {
-            throw new DateTimeException("Invalid Hijrah date, year: " +
-                    prolepticYear + ", month: " + monthOfYear);
-        }
-        if (dayOfMonth < 1 || dayOfMonth > getMonthLength(prolepticYear, monthOfYear)) {
-            throw new DateTimeException("Invalid Hijrah day of month: " + dayOfMonth);
-        }
-        return epochMonthToEpochDay(epochMonth) + (dayOfMonth - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,7 +236,7 @@ class HijrahChronology implements Serializable {
      * @return the day of year, 1-origin
      */
     int getDayOfYear(int prolepticYear, int month) {
-        return yearMonthToDayOfYear(prolepticYear, (month - 1));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -276,12 +247,7 @@ class HijrahChronology implements Serializable {
      * @return the length of the month
      */
     int getMonthLength(int prolepticYear, int monthOfYear) {
-        int epochMonth = yearToEpochMonth(prolepticYear) + (monthOfYear - 1);
-        if (epochMonth < 0 || epochMonth >= hijrahEpochMonthStartDays.length) {
-            throw new DateTimeException("Invalid Hijrah date, year: " +
-                    prolepticYear + ", month: " + monthOfYear);
-        }
-        return epochMonthLength(epochMonth);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -292,7 +258,7 @@ class HijrahChronology implements Serializable {
      * @return year length in days
      */
     int getYearLength(int prolepticYear) {
-        return yearMonthToDayOfYear(prolepticYear, 12);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -301,7 +267,7 @@ class HijrahChronology implements Serializable {
      * @return the minimum
      */
     int getMinimumYear() {
-        return epochMonthToYear(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -310,7 +276,7 @@ class HijrahChronology implements Serializable {
      * @return the minimum
      */
     int getMaximumYear() {
-        return epochMonthToYear(hijrahEpochMonthStartDays.length - 1) - 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -319,7 +285,7 @@ class HijrahChronology implements Serializable {
      * @return maximum day-of-month
      */
     int getMaximumMonthLength() {
-        return maxMonthLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,7 +294,7 @@ class HijrahChronology implements Serializable {
      * @return smallest maximum day-of-month
      */
     int getMinimumMonthLength() {
-        return minMonthLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,7 +303,7 @@ class HijrahChronology implements Serializable {
      * @return maximum day-of-year
      */
     int getMaximumDayOfYear() {
-        return maxYearLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -346,7 +312,7 @@ class HijrahChronology implements Serializable {
      * @return smallest maximum day-of-year
      */
     int getSmallestMaximumDayOfYear() {
-        return minYearLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -404,7 +370,6 @@ class HijrahChronology implements Serializable {
      */
     private int epochMonthToEpochDay(int epochMonth) {
         return hijrahEpochMonthStartDays[epochMonth];
-
     }
 
     /**
@@ -416,8 +381,7 @@ class HijrahChronology implements Serializable {
      */
     private int yearMonthToDayOfYear(int prolepticYear, int month) {
         int epochMonthFirst = yearToEpochMonth(prolepticYear);
-        return epochMonthToEpochDay(epochMonthFirst + month)
-                - epochMonthToEpochDay(epochMonthFirst);
+        return epochMonthToEpochDay(epochMonthFirst + month) - epochMonthToEpochDay(epochMonthFirst);
     }
 
     /**
@@ -429,13 +393,15 @@ class HijrahChronology implements Serializable {
      */
     private int epochMonthLength(int epochMonth) {
         // The very last entry in the epochMonth table is not the start of a month
-        return hijrahEpochMonthStartDays[epochMonth + 1]
-                - hijrahEpochMonthStartDays[epochMonth];
+        return hijrahEpochMonthStartDays[epochMonth + 1] - hijrahEpochMonthStartDays[epochMonth];
     }
 
     private static final String KEY_ID = "id";
+
     private static final String KEY_TYPE = "type";
+
     private static final String KEY_VERSION = "version";
+
     private static final String KEY_ISO_START = "iso-start";
 
     /**
@@ -471,7 +437,6 @@ class HijrahChronology implements Serializable {
     private void loadCalendarData() {
         try {
             Properties props = readConfigProperties();
-
             Map<Integer, int[]> years = new HashMap<>();
             int minYear = Integer.MAX_VALUE;
             int maxYear = Integer.MIN_VALUE;
@@ -479,15 +444,16 @@ class HijrahChronology implements Serializable {
             int isoStart = 0;
             for (Map.Entry<Object, Object> entry : props.entrySet()) {
                 String key = (String) entry.getKey();
-                switch (key) {
+                switch(key) {
                     case KEY_VERSION:
                         version = (String) entry.getValue();
                         break;
-                    case KEY_ISO_START: {
-                        int[] ymd = parseYMD((String) entry.getValue());
-                        isoStart = (int) toIsoEpochDay(ymd[0], ymd[1], ymd[2]);
-                        break;
-                    }
+                    case KEY_ISO_START:
+                        {
+                            int[] ymd = parseYMD((String) entry.getValue());
+                            isoStart = (int) toIsoEpochDay(ymd[0], ymd[1], ymd[2]);
+                            break;
+                        }
                     case KEY_TYPE:
                     case KEY_ID:
                         break;
@@ -504,20 +470,17 @@ class HijrahChronology implements Serializable {
                         }
                 }
             }
-
             if (version == null || version.isEmpty()) {
                 throw new IllegalArgumentException("Configuration does not contain a version");
             }
             if (isoStart == 0) {
                 throw new IllegalArgumentException("Configuration does not contain a ISO start date");
             }
-
             // Now create and validate the array of epochDays indexed by epochMonth
             hijrahStartEpochMonth = minYear * 12;
             minEpochDay = isoStart;
             hijrahEpochMonthStartDays = createEpochMonths(minEpochDay, minYear, maxYear, years);
             maxEpochDay = hijrahEpochMonthStartDays[hijrahEpochMonthStartDays.length - 1];
-
             // Compute the min and max year length in days.
             for (int year = minYear; year < maxYear; year++) {
                 int length = getYearLength(year);
@@ -543,20 +506,19 @@ class HijrahChronology implements Serializable {
     private int[] createEpochMonths(int epochDay, int minYear, int maxYear, Map<Integer, int[]> years) {
         // Compute the size for the array of dates
         int numMonths = (maxYear - minYear + 1) * 12 + 1;
-
         // Initialize the running epochDay as the corresponding ISO Epoch day
-        int epochMonth = 0; // index into array of epochMonths
+        // index into array of epochMonths
+        int epochMonth = 0;
         int[] epochMonths = new int[numMonths];
         minMonthLength = Integer.MAX_VALUE;
         maxMonthLength = Integer.MIN_VALUE;
-
         // Only whole years are valid, any zero's in the array are illegal
         for (int year = minYear; year <= maxYear; year++) {
-            int[] months = years.get(year);// must not be gaps
+            // must not be gaps
+            int[] months = years.get(year);
             for (int month = 0; month < 12; month++) {
                 int length = months[month];
                 epochMonths[epochMonth++] = epochDay;
-
                 if (length < 29 || length > 32) {
                     throw new IllegalArgumentException("Invalid month length in year: " + minYear);
                 }
@@ -565,15 +527,11 @@ class HijrahChronology implements Serializable {
                 maxMonthLength = Math.max(maxMonthLength, length);
             }
         }
-
         // Insert the final epochDay
         epochMonths[epochMonth++] = epochDay;
-
         if (epochMonth != epochMonths.length) {
-            throw new IllegalStateException("Did not fill epochMonths exactly: ndx = " + epochMonth
-                    + " should be " + epochMonths.length);
+            throw new IllegalStateException("Did not fill epochMonths exactly: ndx = " + epochMonth + " should be " + epochMonths.length);
         }
-
         return epochMonths;
     }
 
@@ -626,86 +584,30 @@ class HijrahChronology implements Serializable {
 
     // -------------------------
     private static final int DAYS_PER_CYCLE = 146097;
+
     static final long DAYS_0000_TO_1970 = (DAYS_PER_CYCLE * 5L) - (30L * 365L + 7L);
 
     public static Date fromIsoEpochDay(long epochDay) {
-        long zeroDay = epochDay + DAYS_0000_TO_1970;
-        // find the march-based year
-        zeroDay -= 60;  // adjust to 0000-03-01 so leap day is at end of four year cycle
-        long adjust = 0;
-        if (zeroDay < 0) {
-            // adjust negative years to positive for calculation
-            long adjustCycles = (zeroDay + 1) / DAYS_PER_CYCLE - 1;
-            adjust = adjustCycles * 400;
-            zeroDay += -adjustCycles * DAYS_PER_CYCLE;
-        }
-        long yearEst = (400 * zeroDay + 591) / DAYS_PER_CYCLE;
-        long doyEst = zeroDay - (365 * yearEst + yearEst / 4 - yearEst / 100 + yearEst / 400);
-        if (doyEst < 0) {
-            // fix estimate
-            yearEst--;
-            doyEst = zeroDay - (365 * yearEst + yearEst / 4 - yearEst / 100 + yearEst / 400);
-        }
-        yearEst += adjust;  // reset any negative year
-        int marchDoy0 = (int) doyEst;
-
-        // convert march-based values back to january-based
-        int marchMonth0 = (marchDoy0 * 5 + 2) / 153;
-        int month = (marchMonth0 + 2) % 12 + 1;
-        int dom = marchDoy0 - (marchMonth0 * 306 + 5) / 10 + 1;
-        yearEst += marchMonth0 / 10;
-
-        return new GregorianCalendar((int) yearEst, month - 1, dom).getTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long toIsoEpochDay(int year, int month, int day) {
-        long y = year;
-        long m = month;
-        long total = 0;
-        total += 365 * y;
-        if (y >= 0) {
-            total += (y + 3) / 4 - (y + 99) / 100 + (y + 399) / 400;
-        } else {
-            total -= y / -4 - y / -100 + y / -400;
-        }
-        total += ((367 * m - 362) / 12);
-        total += day - 1;
-        if (m > 2) {
-            total--;
-            if (!isIsoLeapYear(year)) {
-                total--;
-            }
-        }
-        return total - DAYS_0000_TO_1970;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIsoLeapYear(long prolepticYear) {
-        return ((prolepticYear & 3) == 0) && ((prolepticYear % 100) != 0 || (prolepticYear % 400) == 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static int[] toHijri(Date date) {
-        final Calendar calendar = GregorianCalendar.getInstance();
-        calendar.setTime(date);
-        return INSTANCE.getHijrahDateInfo((int) INSTANCE.toIsoEpochDay(
-                calendar.get(Calendar.YEAR),
-                calendar.get(Calendar.MONTH) + 1,
-                calendar.get(Calendar.DAY_OF_MONTH)
-        ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static int[] toGregorian(int hYear, int hMonth, int hDay) {
-        final Date date = HijrahChronology.fromIsoEpochDay(INSTANCE.getEpochDay(hYear, hMonth + 1, hDay));
-        final Calendar calendar = GregorianCalendar.getInstance();
-        calendar.setTime(date);
-        return new int[]{
-                calendar.get(Calendar.YEAR),
-                calendar.get(Calendar.MONTH),
-                calendar.get(Calendar.DAY_OF_MONTH)
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static int getDaysInMonth(int year, int month) {
-        return INSTANCE.getMonthLength(year, month);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

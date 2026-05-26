@@ -21,7 +21,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-
 package com.github.msarhan.ummalqura.calendar;
 
 import java.util.*;
@@ -68,7 +67,7 @@ class UmmalquraDateFormatSymbols {
      * @return the month strings.
      */
     public String[] getMonths() {
-        return Arrays.copyOf(months, months.length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,30 +76,25 @@ class UmmalquraDateFormatSymbols {
      * @return the short month strings.
      */
     public String[] getShortMonths() {
-        return Arrays.copyOf(shortMonths, shortMonths.length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void initializeData(Locale desiredLocale) {
         locale = desiredLocale;
-
         // Initialize the fields from the ResourceBundle for locale.
-        ResourceBundle resource = ResourceBundle
-                .getBundle("com.github.msarhan.ummalqura.calendar.text.UmmalquraFormatData",
-                        locale,
-                        new ResourceBundle.Control() {
-                            @Override
-                            public Locale getFallbackLocale(String baseName, Locale locale) {
-                                return Locale.ENGLISH;
-                            }
-                        });
+        ResourceBundle resource = ResourceBundle.getBundle("com.github.msarhan.ummalqura.calendar.text.UmmalquraFormatData", locale, new ResourceBundle.Control() {
 
-        if(ListResourceBundle.class.isAssignableFrom(resource.getClass())) {
+            @Override
+            public Locale getFallbackLocale(String baseName, Locale locale) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
+        if (ListResourceBundle.class.isAssignableFrom(resource.getClass())) {
             months = resource.getStringArray("MonthNames");
             shortMonths = resource.getStringArray("MonthAbbreviations");
-        } else if(PropertyResourceBundle.class.isAssignableFrom(resource.getClass())){
+        } else if (PropertyResourceBundle.class.isAssignableFrom(resource.getClass())) {
             months = resource.getString("MonthNames").split(",");
             shortMonths = resource.getString("MonthAbbreviations").split(",");
         }
     }
-
 }

@@ -21,7 +21,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-
 package com.github.msarhan.ummalqura.calendar;
 
 import java.util.*;
@@ -168,8 +167,7 @@ public class UmmalquraCalendar extends GregorianCalendar {
      *                   calendar.
      * @param minute     the value used to set the <code>MINUTE</code> calendar field in the calendar.
      */
-    public UmmalquraCalendar(int year, int month, int dayOfMonth, int hourOfDay,
-                             int minute) {
+    public UmmalquraCalendar(int year, int month, int dayOfMonth, int hourOfDay, int minute) {
         this(year, month, dayOfMonth, hourOfDay, minute, 0);
     }
 
@@ -187,9 +185,7 @@ public class UmmalquraCalendar extends GregorianCalendar {
      * @param minute     the value used to set the <code>MINUTE</code> calendar field in the calendar.
      * @param second     the value used to set the <code>SECOND</code> calendar field in the calendar.
      */
-    public UmmalquraCalendar(int year, int month, int dayOfMonth, int hourOfDay,
-                             int minute, int second) {
-
+    public UmmalquraCalendar(int year, int month, int dayOfMonth, int hourOfDay, int minute, int second) {
         set(YEAR, year);
         set(MONTH, month);
         set(DAY_OF_MONTH, dayOfMonth);
@@ -207,7 +203,7 @@ public class UmmalquraCalendar extends GregorianCalendar {
      * @return the length of the month in days
      */
     public static int lengthOfMonth(int year, int month) {
-        return HijrahChronology.getDaysInMonth(year, month + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,64 +214,32 @@ public class UmmalquraCalendar extends GregorianCalendar {
      * @return 355 if the year is leap, 354 otherwise
      */
     public static int lengthOfYear(int year) {
-        int total = 0;
-        for (int m = MUHARRAM; m <= THUL_HIJJAH; m++) {
-            total += lengthOfMonth(year, m);
-        }
-
-        return total;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int get(int field) {
-        if (field == YEAR || field == MONTH || field == DAY_OF_MONTH) {
-            return hFields[field];
-        }
-
-        return super.get(field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isSetYear = false;
+
     private boolean isSetMonth = false;
+
     private boolean isSetDayOfMonth = false;
 
     @Override
     public void set(int field, int value) {
-        if (field == YEAR || field == MONTH || field == DAY_OF_MONTH) {
-            int[] hDateInfo = HijrahChronology.toHijri(getTime());
-            if (field == YEAR) {
-                hDateInfo[0] = value;
-                isSetYear = true;
-            } else if (field == MONTH) {
-                hDateInfo[1] = value;
-                isSetMonth = true;
-            } else {
-                hDateInfo[2] = value;
-                isSetDayOfMonth = true;
-            }
-
-            adjustFields(hDateInfo);
-
-            int[] gDateInfo = HijrahChronology.toGregorian(hDateInfo[0], hDateInfo[1],
-                    hDateInfo[2]);
-
-            super.set(YEAR, gDateInfo[0]);
-            super.set(MONTH, gDateInfo[1]);
-            super.set(DAY_OF_MONTH, gDateInfo[2]);
-
-            complete();
-        } else {
-            super.set(field, value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void adjustFields(int[] hDateInfo) {
-        if(hDateInfo[2] == 30){
-            if(HijrahChronology.INSTANCE.getMonthLength(hDateInfo[0], hDateInfo[1]+1) < 30) {
-                if(!isSetMonth){
+        if (hDateInfo[2] == 30) {
+            if (HijrahChronology.INSTANCE.getMonthLength(hDateInfo[0], hDateInfo[1] + 1) < 30) {
+                if (!isSetMonth) {
                     hDateInfo[1] = 0;
                 }
-                if(!isSetYear){
+                if (!isSetYear) {
                     hDateInfo[0] = 1300;
                 }
             }
@@ -289,7 +253,7 @@ public class UmmalquraCalendar extends GregorianCalendar {
      * @return the length of the month in days
      */
     public int lengthOfMonth() {
-        return lengthOfMonth(get(YEAR), get(MONTH));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,7 +263,7 @@ public class UmmalquraCalendar extends GregorianCalendar {
      * @return 355 if the year is leap, 354 otherwise
      */
     public int lengthOfYear() {
-        return lengthOfYear(get(YEAR));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,21 +292,7 @@ public class UmmalquraCalendar extends GregorianCalendar {
      */
     @Override
     public String getDisplayName(int field, int style, Locale locale) {
-
-        if (field == MONTH) {
-            UmmalquraDateFormatSymbols symbols = new UmmalquraDateFormatSymbols(locale);
-            String[] strings = getFieldStrings(field, style, symbols);
-            if (strings != null) {
-                int fieldValue = get(field);
-                if (fieldValue < strings.length) {
-                    return strings[fieldValue];
-                }
-            }
-
-            return null;
-        }
-
-        return super.getDisplayName(field, style, locale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -373,26 +323,7 @@ public class UmmalquraCalendar extends GregorianCalendar {
      * @throws NullPointerException     if <code>locale</code> is null
      */
     public Map<String, Integer> getDisplayNames(int field, int style, Locale locale) {
-
-        if (field == MONTH) {
-            // ALL_STYLES
-            if (style == ALL_STYLES) {
-                Map<String, Integer> shortNames = getDisplayNamesImpl(field, SHORT, locale);
-                Map<String, Integer> longNames = getDisplayNamesImpl(field, LONG, locale);
-                if (shortNames == null) {
-                    return longNames;
-                }
-                if (longNames != null) {
-                    shortNames.putAll(longNames);
-                }
-                return shortNames;
-            }
-
-            // SHORT or LONG
-            return getDisplayNamesImpl(field, style, locale);
-        }
-
-        return super.getDisplayNames(field, style, locale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Map<String, Integer> getDisplayNamesImpl(int field, int style, Locale locale) {
@@ -408,7 +339,6 @@ public class UmmalquraCalendar extends GregorianCalendar {
             }
             return names;
         }
-
         return null;
     }
 
@@ -417,35 +347,23 @@ public class UmmalquraCalendar extends GregorianCalendar {
             if (SHORT == style) {
                 return symbols.getShortMonths();
             }
-
             if (LONG == style) {
                 return symbols.getMonths();
             }
         }
-
         return null;
     }
 
     public boolean equals(Object obj) {
-        return obj instanceof UmmalquraCalendar && super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int hashCode() {
-        return super.hashCode() ^ 622;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void computeFields() {
-        super.computeFields();
-
-        if (hFields == null) {
-            hFields = new int[super.fields.length];
-        }
-
-        int[] hDateInfo = HijrahChronology.toHijri(new Date(time));
-        hFields[Calendar.YEAR] = hDateInfo[0];
-        hFields[Calendar.MONTH] = hDateInfo[1];
-        hFields[Calendar.DAY_OF_MONTH] = hDateInfo[2];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
